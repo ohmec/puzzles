@@ -496,5 +496,19 @@ function undoMove() {
 }
 
 function updateDemoRegion(demoNum) {
-  // demos not wired yet
+  globalWallCursorOn = false;
+  updateDemoFunction(demoNum,function () {
+    // start by reseting all walls to empty
+    for (let y=0;y<(globalPuzzleH*2+1);y++) {
+      for (let x=0;x<(globalPuzzleW*2+1);x++) {
+        globalWallStates[y][x] &= ~constWallUserEdge;
+      }
+    }
+  }, function (steps) {
+    if (steps[0]=="_") {          // south wall
+      addMove(2*parseInt(steps[1],36)+2,2*parseInt(steps[2],36)+1,constMoveAddWall);
+    } else {   // east wall
+      addMove(2*parseInt(steps[1],36)+1,2*parseInt(steps[2],36)+2,constMoveAddWall);
+    }
+  });
 }
