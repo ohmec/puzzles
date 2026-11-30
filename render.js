@@ -2165,7 +2165,6 @@ function updateDemoFunction(demoNum,initFunc,stepFunc,postFunc=null) {
   }
   let dtext  =  demoText[which];
   let dmoves = demoMoves[which];
-  console.log(dtext);
   if (demoStepNum < dtext.length) {
     if (demoStepNum) {
       playState.assistState = 2;
